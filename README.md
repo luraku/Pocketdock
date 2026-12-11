@@ -188,6 +188,10 @@ rootfs `.tar.gz` / `.tar.xz` pour l'architecture du téléphone.
 Limites : pas de systemd ni de services en arrière-plan, et certains appels système non pris en
 charge par proot échouent.
 
+Exemple : un poste de développement avec agents de code (serveur Python, git, CLI Claude Code ou
+GitHub Copilot) dans une machine Ubuntu, ouvert dans le navigateur du téléphone :
+[docs/machines/dev-agents.md](docs/machines/dev-agents.md) (expérimental).
+
 ## Tableau de bord web et API de pilotage
 
 ### Tableau de bord
@@ -372,6 +376,7 @@ python3 scripts/dashboard-mock/server.py   # API factice avec des données réal
 - Partage de fichiers Android ↔ VM (virtio-9p / virtiofs).
 - API Docker protégée (socket privé ou mTLS), domaines `*.pocketdock.local`.
 - Émulation amd64 (binfmt + qemu-user), releases signées, tests instrumentés.
+- Modèles de machine prêts à l'emploi (par exemple poste de développement avec agents de code).
 
 ## Structure du dépôt
 
@@ -388,7 +393,7 @@ app/src/main/java/dev/androdock/
   ui/          écrans Jetpack Compose
 app/src/main/assets/web/   tableau de bord web (HTML/CSS/JS sans dépendance)
 scripts/       fetch-native.py, e2e/run.py, dashboard-mock/server.py
-docs/          control-api.md, forever/ (exemple Compose réel), screenshots/
+docs/          control-api.md, forever/ (exemple Compose réel), machines/ (guides de machines Linux), screenshots/
 ```
 
 ## Licence
